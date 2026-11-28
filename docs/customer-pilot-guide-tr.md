@@ -32,7 +32,7 @@ Anahtar ve müşteri yanıtları GitHub'a yüklenmez. Servis, veri işleme yeri,
 
 ## 4. Müşteri veri kümesi
 
-Mevcut CLI yalnızca synthetic-v1 ve real-filings-v1 veri kümelerini destekler. Yeni müşteri seti için data/ altında sürümlü JSON oluşturup finance_benchmark/core.py içindeki DATASETS ve cases() fonksiyonlarını genişletin. Belge ve tablo konumu, dönem, birim, karşılaştırma bazı, uzman onaylı cevap ve kaynak kimliklerini kaydedin. Yanlış dönem, eksik kanıt, birim karmaşası ve gerekçesi hatalı doğru sayılar gibi zor örnekleri dahil edin.
+Mevcut CLI yalnızca synthetic-v1 ve real-filings-v1 veri kümelerini destekler. Yeni müşteri seti için finance_benchmark/data/ altında sürümlü JSON oluşturup finance_benchmark/core.py içindeki DATASETS ve cases() fonksiyonlarını genişletin. Belge ve tablo konumu, dönem, birim, karşılaştırma bazı, uzman onaylı cevap ve kaynak kimliklerini kaydedin. Yanlış dönem, eksik kanıt, birim karmaşası ve gerekçesi hatalı doğru sayılar gibi zor örnekleri dahil edin.
 
 ## 5. Pilot ölçümü ve teslim
 

@@ -1,8 +1,24 @@
 # Finance AI Quality Benchmark
 
-A small, reproducible benchmark for evaluating AI answers to financial-statement questions. Built as a portfolio demonstration of finance domain expertise, expert rubrics, and AI evaluation operations.
+[![CI](https://github.com/pars1905/finance-ai-quality-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/pars1905/finance-ai-quality-benchmark/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Status:** Working pilot with a synthetic control and three curated excerpts from public annual reports. Not a validated full-document finance benchmark. No confidential employer or client data.
+An open-source, reproducible benchmark for evaluating AI answers to financial-statement questions. It checks two things separately: whether the number is correct, and whether the answer cites the exact source fields it used.
+
+**Why it exists:** Most LLM benchmarks focus on general knowledge or code. Few open tools check whether a model's financial calculations (margins, growth, ratios) are numerically correct and traceable to the evidence. Models often sound confident while getting these numbers wrong. This project makes that measurable and repeatable.
+
+**Status:** Working pilot with a synthetic control and three curated excerpts from public annual reports. Not a validated full-document finance benchmark. No confidential employer or client data. Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Install
+
+Python 3.10+ is required. There are no third-party dependencies.
+
+```bash
+pip install git+https://github.com/pars1905/finance-ai-quality-benchmark
+finance-benchmark run --provider baseline
+```
+
+`finance-benchmark` is equivalent to `python -m finance_benchmark`; every command below works with either form. To develop locally, clone the repository and run `pip install -e .`.
 
 ## What it measures
 
@@ -11,7 +27,7 @@ A small, reproducible benchmark for evaluating AI answers to financial-statement
 - Produces per-case failure codes and JSON/Markdown reports. Every nonempty explanation is flagged for expert review; the script **does not claim to verify the truth of prose**.
 - Includes deliberately flawed sample answers to demonstrate failure detection.
 
-All values in `data/statements.json` are fictional and in consistent arbitrary units. The benchmark tests arithmetic and traceability, not accounting interpretation, financial advice or investment performance.
+All values in `finance_benchmark/data/statements.json` are fictional and in consistent arbitrary units. The benchmark tests arithmetic and traceability, not accounting interpretation, financial advice or investment performance.
 
 ## Interactive public-equity valuation demo
 
@@ -48,7 +64,7 @@ Each demo has one case. The expected strict pass rates are 100%, 0%, and 0% resp
 
 ## Three public-filing examples
 
-`data/real_filings_v1.json` contains one independently checkable arithmetic question per company. Values are manually transcribed from fixed SEC annual filings; each case stores its accession number, filing URL, table location, reporting units, source IDs, and reference answer.
+`finance_benchmark/data/real_filings_v1.json` contains one independently checkable arithmetic question per company. Values are manually transcribed from fixed SEC annual filings; each case stores its accession number, filing URL, table location, reporting units, source IDs, and reference answer.
 
 | Company | Annual report | Question | Reference answer |
 | --- | --- | --- | ---: |
@@ -160,5 +176,9 @@ The default container runs the arithmetic control and prints the Markdown summar
 ## Scope and limitations
 
 This is an evaluation harness, not a finance model. The reference data is invented; numeric accuracy on 30 templated questions does not predict performance on real filings. The scorer does not evaluate hallucinations in explanations, assess legal compliance, or judge whether a company is financially healthy. Human judgment and a separate public-data pilot are required before making those claims.
+
+## Contributing
+
+New test cases (especially hard ones from public filings), providers, and documentation improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 License: MIT.
