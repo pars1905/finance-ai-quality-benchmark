@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finance-ai-quality-benchmark"
+version = "0.1.0"
+description = "Reproducible benchmark for evaluating AI answers to financial-statement questions: numeric accuracy and exact source traceability."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "pars1905" }]
+keywords = ["llm", "evaluation", "benchmark", "finance", "financial-statements", "ai-evaluation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/pars1905/finance-ai-quality-benchmark"
+Issues = "https://github.com/pars1905/finance-ai-quality-benchmark/issues"
+
+[project.scripts]
+finance-benchmark = "finance_benchmark.__main__:main"
+
+[tool.setuptools]
+packages = ["finance_benchmark"]
+
+[tool.setuptools.package-data]
+finance_benchmark = ["data/*.json"]

@@ -5,9 +5,9 @@ import json
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data" / "statements.json"
-REAL_DATA = Path(__file__).resolve().parent.parent / "data" / "real_filings_v1.json"
-DEMO_DATA = Path(__file__).resolve().parent.parent / "data" / "customer_demos_v1.json"
+DATA = Path(__file__).resolve().parent / "data" / "statements.json"
+REAL_DATA = Path(__file__).resolve().parent / "data" / "real_filings_v1.json"
+DEMO_DATA = Path(__file__).resolve().parent / "data" / "customer_demos_v1.json"
 DEMO_DATASETS = ("demo-fpna-v1", "demo-credit-v1", "demo-research-v1")
 DATASETS = ("synthetic-v1", "real-filings-v1") + DEMO_DATASETS
 

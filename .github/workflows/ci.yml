@@ -18,6 +18,12 @@ jobs:
       - run: python -m finance_benchmark run --provider baseline --output /tmp/finance-benchmark-report
       - run: python -m finance_benchmark evaluate examples/sample_predictions.json --output /tmp/finance-benchmark-sample
       - run: python -m finance_benchmark run --provider baseline --dataset real-filings-v1 --output /tmp/finance-real-control
+      - name: Build and install package
+        run: |
+          python -m pip install build
+          python -m build
+          python -m pip install dist/*.whl
+          cd /tmp && finance-benchmark run --provider baseline --dataset real-filings-v1 --output /tmp/finance-installed-control
       - uses: actions/upload-artifact@v4
         with:
           name: evaluation-reports
