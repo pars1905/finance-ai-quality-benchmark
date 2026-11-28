@@ -1,6 +1,7 @@
 # Finance AI Quality Benchmark
 
 [![CI](https://github.com/pars1905/finance-ai-quality-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/pars1905/finance-ai-quality-benchmark/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/finance-ai-quality-benchmark.svg)](https://pypi.org/project/finance-ai-quality-benchmark/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An open-source, reproducible benchmark for evaluating AI answers to financial-statement questions. It checks two things separately: whether the number is correct, and whether the answer cites the exact source fields it used.
@@ -14,7 +15,7 @@ An open-source, reproducible benchmark for evaluating AI answers to financial-st
 Python 3.10+ is required. There are no third-party dependencies.
 
 ```bash
-pip install git+https://github.com/pars1905/finance-ai-quality-benchmark
+pip install finance-ai-quality-benchmark
 finance-benchmark run --provider baseline
 ```
 
